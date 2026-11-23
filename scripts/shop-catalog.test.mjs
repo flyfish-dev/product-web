@@ -22,11 +22,13 @@ test('merged Office editions link directly to their intended SKU', () => {
 });
 
 test('catalog prices match the current CNY and USD offerings', () => {
-  assert.deepEqual(catalog.OFFICE_PRICING.developer, { cny: '599', usd: '93' });
-  assert.deepEqual(catalog.OFFICE_PRICING.commercial, { cny: '1499', usd: '232' });
-  assert.deepEqual(catalog.OFFICE_PRICING.enterprise, { cny: '4999', usd: '774' });
-  assert.deepEqual(catalog.OFFICE_PRICING.renewal, { cny: '199', usd: '31' });
-  assert.deepEqual(catalog.OFFICE_PRICING.canvasResearch, { cny: '139', usd: '22' });
+  assert.deepEqual(catalog.OFFICE_PRICING.developer, { cny: '599', usd: '100' });
+  assert.deepEqual(catalog.SHOP_OFFERS.htmlFormatSource.price, catalog.OFFICE_PRICING.developer);
+  assert.deepEqual(catalog.OFFICE_PRICING.deployment, { cny: '129', usd: '20' });
+  assert.deepEqual(catalog.OFFICE_PRICING.commercial, { cny: '1499', usd: '240' });
+  assert.deepEqual(catalog.OFFICE_PRICING.enterprise, { cny: '4999', usd: '800' });
+  assert.deepEqual(catalog.OFFICE_PRICING.renewal, { cny: '199', usd: '40' });
+  assert.deepEqual(catalog.OFFICE_PRICING.canvasResearch, { cny: '139', usd: '25' });
 });
 
 test('both languages expose developer engine choices and renewal terms', () => {
@@ -57,7 +59,7 @@ test('release validation rejects stale, disabled or repriced purchase targets', 
   const offer = catalog.SHOP_OFFERS.commercialSource;
   const item = {
     id: '1004', enabled: true,
-    skus: [{ id: 7, code: 'COMMERCIAL', enabled: true, price: 1499, effectiveUsdPrice: 232 }]
+    skus: [{ id: 7, code: 'COMMERCIAL', enabled: true, price: 1499, effectiveUsdPrice: 240 }]
   };
   assert.doesNotThrow(() => validateShopOffer('commercial', offer, item));
   assert.throws(() => validateShopOffer('commercial', offer, { ...item, enabled: false }), /not on sale/);
